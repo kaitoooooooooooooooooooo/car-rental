@@ -1,0 +1,30 @@
+Comentaires sur la documentation :
+
+	-	(Le lecteur a notre niveau (PDF Mr Guerdat))
+	-	Fil Rouge (Une voiture par exemple ())
+	-	Abstrait 
+	-	Pas de Format Tutoriel
+	-	Pas de gap blanc
+	-	Limiter les données au besoin 
+	-	lecture par des expert pas besoin de recrée l'app
+		- Les concepts à privilegier
+
+organisation du projet dans l ordre : 
+	-	Une page de garde 						- I
+	-	Une page vierge							- II
+	-	La table des matières					- III
+	-	Page d'introduction (remplace avant propos)	- 4 / ...
+		-	Introduction de l'application
+		-	Présentation du travail
+		-	Bilan 	
+	-	Présentation des pages de l'application (présenter uniquement ce qui apparaitera dans la version finale)
+		-	Présentation attractive (Fil Rouge) (Format paysage pour présenter les pages)
+		-	Vue éclater 
+	-	Zoom sur certains point concret du code avec des explications fournies 
+		-	Un code pas expliquer = Une montagne de questions 
+	
+	
+Fil Rouge (Test)
+	- Présentation de l'app avec Porsche 911 Turbo S 
+	
+	

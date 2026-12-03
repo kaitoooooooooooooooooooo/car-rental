@@ -4,7 +4,6 @@ import 'package:car_rent_client/src/features/car/data/remote/car_service.dart';
 import 'package:car_rent_client/src/features/car/domain/localisation.dart';
 import 'package:car_rent_client/src/theme/theme.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:http/http.dart' as http;
 
@@ -105,7 +104,7 @@ class _CarLocationMapState extends State<CarLocationMap> {
                 ? Center(
                     child: Text(
                       error!,
-                      style: GoogleFonts.manrope(
+                      style: AppFonts.body(
                         color: AppColors.textMuted,
                         fontSize: 13,
                       ),
@@ -140,7 +139,7 @@ class _CarLocationMapState extends State<CarLocationMap> {
                     children: [
                       Text(
                         localisation.pointRetrait,
-                        style: GoogleFonts.manrope(
+                        style: AppFonts.title(
                           color: AppColors.textPrimary,
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
@@ -150,7 +149,7 @@ class _CarLocationMapState extends State<CarLocationMap> {
                         '${localisation.adresse}, '
                         '${localisation.codePostal} '
                         '${localisation.ville}',
-                        style: GoogleFonts.manrope(
+                        style: AppFonts.body(
                           color: AppColors.textSecondary,
                           fontSize: 13,
                         ),

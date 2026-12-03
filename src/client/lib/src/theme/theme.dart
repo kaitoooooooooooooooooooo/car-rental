@@ -21,6 +21,14 @@ class AppColors {
   static const Color error = Color(0xFFD96868);
 }
 
+class AppFonts {
+  // Titres de la page de detail (nom, prix, sections) en Sora.
+  static const title = GoogleFonts.sora;
+
+  // Textes de la page de detail en Inter.
+  static const body = GoogleFonts.inter;
+}
+
 ThemeData primaryTheme = ThemeData(
   brightness: Brightness.dark,
   textTheme: GoogleFonts.manropeTextTheme(ThemeData.dark().textTheme),

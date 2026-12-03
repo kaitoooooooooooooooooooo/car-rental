@@ -1,6 +1,5 @@
 import 'package:car_rent_client/src/theme/theme.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class RentalPlanTile extends StatelessWidget {
   const RentalPlanTile({super.key, required this.title, required this.price});
@@ -38,7 +37,7 @@ class RentalPlanTile extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: GoogleFonts.manrope(
+                  style: AppFonts.title(
                     color: AppColors.textPrimary,
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -46,7 +45,7 @@ class RentalPlanTile extends StatelessWidget {
                 ),
                 Text(
                   price,
-                  style: GoogleFonts.manrope(
+                  style: AppFonts.body(
                     color: AppColors.textSecondary,
                     fontSize: 12,
                   ),
