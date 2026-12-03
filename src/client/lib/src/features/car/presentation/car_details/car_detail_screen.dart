@@ -12,7 +12,6 @@ import 'package:car_rent_client/src/features/car/domain/photo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class CarDetailScreen extends ConsumerWidget {
   const CarDetailScreen({super.key, required this.carId});
@@ -29,7 +28,7 @@ class CarDetailScreen extends ConsumerWidget {
       padding: const EdgeInsets.only(top: 24, bottom: 12),
       child: Text(
         title,
-        style: GoogleFonts.manrope(
+        style: AppFonts.title(
           color: AppColors.textPrimary,
           fontSize: 18,
           fontWeight: FontWeight.w700,
@@ -46,14 +45,14 @@ class CarDetailScreen extends ConsumerWidget {
         children: [
           Text(
             label,
-            style: GoogleFonts.manrope(
+            style: AppFonts.body(
               color: AppColors.textSecondary,
               fontSize: 14,
             ),
           ),
           Text(
             value,
-            style: GoogleFonts.manrope(
+            style: AppFonts.body(
               color: AppColors.textPrimary,
               fontSize: 14,
               fontWeight: FontWeight.w600,
@@ -177,7 +176,7 @@ class CarDetailScreen extends ConsumerWidget {
                     Expanded(
                       child: Text(
                         '${car.marque} ${car.modele}',
-                        style: GoogleFonts.manrope(
+                        style: AppFonts.title(
                           color: AppColors.textPrimary,
                           fontSize: 22,
                           fontWeight: FontWeight.w800,
@@ -189,7 +188,7 @@ class CarDetailScreen extends ConsumerWidget {
                         children: [
                           TextSpan(
                             text: '${tarifs.devise} ${tarifs.jour}',
-                            style: GoogleFonts.manrope(
+                            style: AppFonts.title(
                               color: AppColors.textPrimary,
                               fontSize: 18,
                               fontWeight: FontWeight.w800,
@@ -197,7 +196,7 @@ class CarDetailScreen extends ConsumerWidget {
                           ),
                           TextSpan(
                             text: '/day',
-                            style: GoogleFonts.manrope(
+                            style: AppFonts.body(
                               color: AppColors.textSecondary,
                               fontSize: 14,
                             ),
@@ -209,7 +208,7 @@ class CarDetailScreen extends ConsumerWidget {
                 ),
                 Text(
                   '${car.annee} Model',
-                  style: GoogleFonts.manrope(
+                  style: AppFonts.body(
                     color: AppColors.textSecondary,
                     fontSize: 14,
                   ),
@@ -235,7 +234,7 @@ class CarDetailScreen extends ConsumerWidget {
                         Expanded(
                           child: Text(
                             'Check rental conditions before using the car',
-                            style: GoogleFonts.manrope(
+                            style: AppFonts.body(
                               color: AppColors.textPrimary,
                               fontSize: 13,
                             ),
@@ -338,7 +337,7 @@ class CarDetailScreen extends ConsumerWidget {
             ),
             child: Text(
               'Book Now',
-              style: GoogleFonts.manrope(
+              style: AppFonts.title(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
               ),

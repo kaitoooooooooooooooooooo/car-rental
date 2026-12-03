@@ -20265,5 +20265,118 @@
       "$date": "2026-05-19T12:15:00.000Z"
     },
     "dossierImages": "volvo-xc90-1"
+  },
+  {
+    "id": 166,
+    "marque": "Porsche",
+    "modele": "911 Turbo S",
+    "annee": 2025,
+    "categorie": "sport",
+    "statut": "valide",
+    "proprietaireId": {
+      "$oid": "68a1f0000000000000000005"
+    },
+    "immatriculation": "BE 911 911",
+    "description": "Porsche 911 Turbo S (992.2) de 2025, la voiture fil rouge de Rivano. Six cylindres biturbo T-Hybrid de 711 ch, boîte PDK à 8 rapports et transmission intégrale : 0 à 100 km/h en 2,5 s et 322 km/h en pointe. Préparée et contrôlée avant chaque location. Retrait à Bienne (BE), parking souterrain, niveau -2.",
+    "localisation": {
+      "ville": "Bienne",
+      "canton": "BE",
+      "codePostal": "2502",
+      "adresse": "Rue de la Gare 24",
+      "pointRetrait": "Parking souterrain, niveau -2"
+    },
+    "caracteristiques": {
+      "transmission": "automatique",
+      "carburant": "hybride",
+      "places": 4,
+      "portes": 2,
+      "puissanceCh": 711,
+      "cylindree": 3591,
+      "consommationMixte": 11.4,
+      "coffreLitres": 128,
+      "couleur": "Rouge Carmin",
+      "kilometrage": 1250
+    },
+    "equipements": [
+      "bluetooth",
+      "gps",
+      "climatisation_auto",
+      "camera_recul",
+      "sieges_chauffants",
+      "apple_carplay",
+      "android_auto",
+      "regulateur_adaptatif",
+      "mode_sport",
+      "echappement_sport",
+      "sono_premium",
+      "affichage_tete_haute"
+    ],
+    "tarifs": {
+      "devise": "CHF",
+      "jour": 600,
+      "semaine": 3600,
+      "mois": 12500,
+      "caution": 10000,
+      "kilometrageInclusParJour": 200,
+      "prixKmSupplementaire": 3.2
+    },
+    "conditions": {
+      "ageMinimum": 25,
+      "anneesPermisMinimum": 3,
+      "kilometrageMaxParJour": 400,
+      "conduiteEtrangerAutorisee": true,
+      "animauxAutorises": false,
+      "fumeurAutorise": false
+    },
+    "indisponibilites": [],
+    "photos": [
+      {
+        "url": "assets/images/cars/porsche-911-turbo-s-1/porsche_911-turbo-s_card.png",
+        "legende": "Vue de profil (studio)",
+        "principale": true,
+        "ordre": 1,
+        "asset": "assets/images/cars/porsche-911-turbo-s-1/porsche_911-turbo-s_card.png"
+      },
+      {
+        "url": "assets/images/cars/porsche-911-turbo-s-1/porsche_911-turbo-s_1.jpg",
+        "legende": "Trois quarts avant",
+        "principale": false,
+        "ordre": 2,
+        "asset": "assets/images/cars/porsche-911-turbo-s-1/porsche_911-turbo-s_1.jpg"
+      },
+      {
+        "url": "assets/images/cars/porsche-911-turbo-s-1/porsche_911-turbo-s_2.jpg",
+        "legende": "Vue de profil",
+        "principale": false,
+        "ordre": 3,
+        "asset": "assets/images/cars/porsche-911-turbo-s-1/porsche_911-turbo-s_2.jpg"
+      },
+      {
+        "url": "assets/images/cars/porsche-911-turbo-s-1/porsche_911-turbo-s_3.jpg",
+        "legende": "Trois quarts arrière",
+        "principale": false,
+        "ordre": 4,
+        "asset": "assets/images/cars/porsche-911-turbo-s-1/porsche_911-turbo-s_3.jpg"
+      },
+      {
+        "url": "assets/images/cars/porsche-911-turbo-s-1/porsche_911-turbo-s_4.jpg",
+        "legende": "Habitacle",
+        "principale": false,
+        "ordre": 5,
+        "asset": "assets/images/cars/porsche-911-turbo-s-1/porsche_911-turbo-s_4.jpg"
+      }
+    ],
+    "note": {
+      "moyenne": 5,
+      "nombre": 125
+    },
+    "nombreLocations": 125,
+    "createdAt": {
+      "$date": "2026-11-30T09:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-30T09:00:00.000Z"
+    },
+    "dossierImages": "porsche-911-turbo-s-1"
   }
 ]

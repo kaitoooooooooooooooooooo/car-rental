@@ -1,6 +1,5 @@
 import 'package:car_rent_client/src/theme/theme.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class CarFeatureCard extends StatelessWidget {
   const CarFeatureCard({
@@ -36,7 +35,7 @@ class CarFeatureCard extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.manrope(
+                  style: AppFonts.title(
                     color: AppColors.textPrimary,
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -50,7 +49,7 @@ class CarFeatureCard extends StatelessWidget {
             value,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.manrope(
+            style: AppFonts.body(
               color: AppColors.textSecondary,
               fontSize: 13,
             ),

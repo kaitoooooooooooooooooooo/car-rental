@@ -1,7 +1,6 @@
 import 'package:car_rent_client/src/features/car/domain/note.dart';
 import 'package:car_rent_client/src/theme/theme.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class CarReviewsCard extends StatelessWidget {
   const CarReviewsCard({
@@ -41,7 +40,7 @@ class CarReviewsCard extends StatelessWidget {
         children: [
           Text(
             note.moyenne.toStringAsFixed(1),
-            style: GoogleFonts.manrope(
+            style: AppFonts.title(
               color: AppColors.textPrimary,
               fontSize: 36,
               fontWeight: FontWeight.w800,
@@ -56,7 +55,7 @@ class CarReviewsCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   '${note.nombre} reviews · $nombreLocations rentals',
-                  style: GoogleFonts.manrope(
+                  style: AppFonts.body(
                     color: AppColors.textSecondary,
                     fontSize: 13,
                   ),
