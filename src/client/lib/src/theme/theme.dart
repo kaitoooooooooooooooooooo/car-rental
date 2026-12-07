@@ -22,10 +22,8 @@ class AppColors {
 }
 
 class AppFonts {
-  // Titres de la page de detail (nom, prix, sections) en Sora.
   static const title = GoogleFonts.sora;
 
-  // Textes de la page de detail en Inter.
   static const body = GoogleFonts.inter;
 }
 

@@ -1,0 +1,40 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "rivano-6d855",
+          "appId": "1:690518306009:android:bd9c04a4ee4569be88a2c8",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "rivano-6d855",
+          "configurations": {
+            "android": "1:690518306009:android:bd9c04a4ee4569be88a2c8",
+            "ios": "1:690518306009:ios:a75277fc69198d0388a2c8",
+            "web": "1:690518306009:web:69e410c278684a0d88a2c8"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "ui": {
+      "enabled": true,
+      "port": 4000
+    },
+    "singleProjectMode": true
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "690518306009",
+    "project_id": "rivano-6d855",
+    "storage_bucket": "rivano-6d855.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:690518306009:android:bd9c04a4ee4569be88a2c8",
+        "android_client_info": {
+          "package_name": "com.example.car_rent_client"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDhPTKRvL1qn4OAQrgQrQRP9W1brAHs_3c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

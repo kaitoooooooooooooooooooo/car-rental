@@ -1,8 +1,11 @@
+import 'package:car_rent_client/src/app_shell.dart';
+import 'package:car_rent_client/src/features/authentication/data/auth_repository.dart';
 import 'package:car_rent_client/src/theme/theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-class ProfileMenu extends StatelessWidget {
+class ProfileMenu extends ConsumerWidget {
   const ProfileMenu({super.key});
 
   Widget buildSectionTitle(String title) {
@@ -70,8 +73,13 @@ class ProfileMenu extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     void soon() => comingSoon(context);
+
+    Future<void> logOut() async {
+      await ref.read(authRepositoryProvider).signOut();
+      ref.read(tabIndexProvider.notifier).select(0);
+    }
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 120),
@@ -91,7 +99,7 @@ class ProfileMenu extends StatelessWidget {
           buildTile(Icons.translate, 'Languages', soon),
           buildTile(Icons.person_add_alt, 'Invite Friends', soon),
           buildTile(Icons.headset_mic_outlined, 'Help Support', soon),
-          buildTile(Icons.logout, 'Log out', soon),
+          buildTile(Icons.logout, 'Log out', logOut),
         ],
       ),
     );

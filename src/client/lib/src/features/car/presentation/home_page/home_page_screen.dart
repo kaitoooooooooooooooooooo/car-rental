@@ -1,4 +1,5 @@
 import 'package:car_rent_client/src/common_widgets/notification_button.dart';
+import 'package:car_rent_client/src/features/authentication/data/user_repository.dart';
 import 'package:car_rent_client/src/features/car/presentation/home_page/recommended_cars_card.dart';
 import 'package:car_rent_client/src/theme/theme.dart';
 import 'package:car_rent_client/src/app_shell.dart';
@@ -6,8 +7,6 @@ import 'package:car_rent_client/src/features/car/presentation/home_page/booking_
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-
-const _firstName = 'Tom';
 
 class HomePageScreen extends ConsumerStatefulWidget {
   const HomePageScreen({super.key});
@@ -27,6 +26,12 @@ class _HomePageScreenState extends ConsumerState<HomePageScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final fullName = ref.watch(currentAppUserProvider).value?.fullName ?? '';
+    final firstName = fullName.split(' ').first;
+    final greeting = firstName.isEmpty
+        ? 'Good morning 👋'
+        : 'Good morning, $firstName 👋';
+
     return Scaffold(
       extendBody: true,
       backgroundColor: AppColors.background,
@@ -44,7 +49,7 @@ class _HomePageScreenState extends ConsumerState<HomePageScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Good morning, $_firstName 👋',
+                              greeting,
                               style: GoogleFonts.manrope(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,

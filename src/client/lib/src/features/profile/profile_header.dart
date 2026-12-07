@@ -1,8 +1,11 @@
+import 'package:car_rent_client/src/features/authentication/data/auth_repository.dart';
+import 'package:car_rent_client/src/features/authentication/data/user_repository.dart';
 import 'package:car_rent_client/src/theme/theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-class ProfileHeader extends StatelessWidget {
+class ProfileHeader extends ConsumerWidget {
   const ProfileHeader({super.key});
 
   final double coverHeight = 220;
@@ -29,8 +32,12 @@ class ProfileHeader extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final top = coverHeight - profileHeight / 2;
+    final appUser = ref.watch(currentAppUserProvider).value;
+    final authUser = ref.watch(authStateChangesProvider).value;
+    final name =
+        appUser?.fullName ?? authUser?.displayName ?? authUser?.email ?? '';
 
     return Column(
       children: [
@@ -47,7 +54,7 @@ class ProfileHeader extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         Text(
-          'Tom',
+          name,
           style: GoogleFonts.manrope(
             color: AppColors.textPrimary,
             fontSize: 26,
