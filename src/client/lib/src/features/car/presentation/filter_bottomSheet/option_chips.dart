@@ -29,7 +29,7 @@ class OptionChips extends StatelessWidget {
           style: GoogleFonts.manrope(
             fontSize: 16,
             fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
+            color: context.colors.textPrimary,
           ),
         ),
         gapH8,
@@ -55,9 +55,12 @@ class OptionChips extends StatelessWidget {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: isSelected
-                            ? AppColors.accent
+                            ? context.colors.accent
                             : Colors.transparent,
-                        border: Border.all(color: AppColors.stoke, width: 1),
+                        border: Border.all(
+                          color: context.colors.stoke,
+                          width: 1,
+                        ),
                         borderRadius: BorderRadius.circular(50),
                       ),
                       child: FittedBox(
@@ -68,8 +71,8 @@ class OptionChips extends StatelessWidget {
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
                             color: isSelected
-                                ? AppColors.onAccent
-                                : AppColors.textSecondary,
+                                ? context.colors.onAccent
+                                : context.colors.textSecondary,
                           ),
                         ),
                       ),

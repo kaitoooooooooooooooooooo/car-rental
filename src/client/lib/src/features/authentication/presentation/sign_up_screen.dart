@@ -108,14 +108,14 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                 TextSpan(
                   text: 'I agree to the ',
                   style: AppFonts.body(
-                    color: AppColors.textPrimary,
+                    color: context.colors.textPrimary,
                     fontSize: 14,
                   ),
                   children: [
                     TextSpan(
                       text: 'Terms & Privacy Policy',
                       style: AppFonts.body(
-                        color: AppColors.textPrimary,
+                        color: context.colors.textPrimary,
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
                       ),

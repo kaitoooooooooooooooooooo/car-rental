@@ -10,16 +10,16 @@ class NotificationButton extends StatelessWidget {
       width: 48,
       height: 48,
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.colors.surface,
         shape: BoxShape.circle,
-        border: Border.all(color: AppColors.borderSubtle),
+        border: Border.all(color: context.colors.borderSubtle),
       ),
       child: Stack(
         alignment: Alignment.center,
         children: [
-          const Icon(
+          Icon(
             Icons.notifications_none_rounded,
-            color: AppColors.textPrimary,
+            color: context.colors.textPrimary,
             size: 24,
           ),
           Positioned(
@@ -29,9 +29,9 @@ class NotificationButton extends StatelessWidget {
               width: 8,
               height: 8,
               decoration: BoxDecoration(
-                color: AppColors.accentLight,
+                color: context.colors.accentLight,
                 shape: BoxShape.circle,
-                border: Border.all(color: AppColors.surface, width: 1.5),
+                border: Border.all(color: context.colors.surface, width: 1.5),
               ),
             ),
           ),

@@ -19,13 +19,13 @@ class _CarPhotoCarouselState extends State<CarPhotoCarousel> {
     final photos = widget.photos;
 
     if (photos.isEmpty) {
-      return const SizedBox(
+      return SizedBox(
         height: 300,
         child: Center(
           child: Icon(
             Icons.directions_car,
             size: 100,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
         ),
       );
@@ -59,8 +59,8 @@ class _CarPhotoCarouselState extends State<CarPhotoCarousel> {
                   width: currentPage == index ? 20 : 6,
                   decoration: BoxDecoration(
                     color: currentPage == index
-                        ? AppColors.accent
-                        : AppColors.accentLight,
+                        ? context.colors.accent
+                        : context.colors.accentLight,
                     borderRadius: BorderRadius.circular(3),
                   ),
                 ),

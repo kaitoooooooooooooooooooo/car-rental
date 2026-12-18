@@ -20,10 +20,10 @@ class ProfileHeader extends ConsumerWidget {
     );
   }
 
-  Widget buildProfileImage() {
+  Widget buildProfileImage(BuildContext context) {
     return CircleAvatar(
       radius: profileHeight / 2 + 4,
-      backgroundColor: AppColors.background,
+      backgroundColor: context.colors.background,
       child: CircleAvatar(
         radius: profileHeight / 2,
         backgroundImage: const AssetImage('assets/images/app/profile.jpg'),
@@ -49,14 +49,14 @@ class ProfileHeader extends ConsumerWidget {
               margin: EdgeInsets.only(bottom: profileHeight / 2),
               child: buildCoverImage(),
             ),
-            Positioned(top: top, child: buildProfileImage()),
+            Positioned(top: top, child: buildProfileImage(context)),
           ],
         ),
         const SizedBox(height: 12),
         Text(
           name,
           style: GoogleFonts.manrope(
-            color: AppColors.textPrimary,
+            color: context.colors.textPrimary,
             fontSize: 26,
             fontWeight: FontWeight.w800,
           ),

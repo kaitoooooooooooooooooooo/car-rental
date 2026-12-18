@@ -10,7 +10,7 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.colors.background,
       body: ListView(
         padding: EdgeInsets.zero,
         children: const [ProfileHeader(), FavoriteCarsSection(), ProfileMenu()],

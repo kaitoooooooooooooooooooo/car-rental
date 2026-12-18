@@ -31,7 +31,7 @@ class _CarsListScreenState extends ConsumerState<CarsListScreen> {
 
     return Scaffold(
       extendBody: true,
-      backgroundColor: AppColors.background,
+      backgroundColor: context.colors.background,
       body: Column(
         children: [
           Padding(
@@ -41,16 +41,13 @@ class _CarsListScreenState extends ConsumerState<CarsListScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    SvgPicture.asset(
-                      'assets/images/app/rivano-logo-blanc.svg',
-                      height: 28,
-                    ),
+                    SvgPicture.asset(context.colors.logo, height: 28),
                     const NotificationButton(),
                   ],
                 ),
                 SizedBox(
                   height: 40,
-                  child: Divider(color: AppColors.onAccent, thickness: 1),
+                  child: Divider(color: context.colors.onAccent, thickness: 1),
                 ),
                 Row(
                   children: [
@@ -65,40 +62,40 @@ class _CarsListScreenState extends ConsumerState<CarsListScreen> {
                           GoogleFonts.manrope(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
-                            color: AppColors.textPrimary,
+                            color: context.colors.textPrimary,
                           ),
                         ),
                         hintStyle: WidgetStatePropertyAll(
                           GoogleFonts.manrope(
                             fontSize: 14,
                             fontWeight: FontWeight.w400,
-                            color: AppColors.textSecondary,
+                            color: context.colors.textSecondary,
                           ),
                         ),
-                        leading: const Icon(
+                        leading: Icon(
                           Icons.search,
-                          color: AppColors.textSecondary,
+                          color: context.colors.textSecondary,
                           size: 22,
                         ),
                         padding: const WidgetStatePropertyAll<EdgeInsets>(
                           EdgeInsets.symmetric(horizontal: 16),
                         ),
                         backgroundColor: WidgetStatePropertyAll(
-                          AppColors.surface,
+                          context.colors.surface,
                         ),
                         elevation: const WidgetStatePropertyAll(0),
                         shape: WidgetStatePropertyAll(
                           RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
-                            side: BorderSide(color: AppColors.stoke),
+                            side: BorderSide(color: context.colors.stoke),
                           ),
                         ),
                         trailing: [
                           if (searchText.isNotEmpty)
                             IconButton(
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.clear,
-                                color: AppColors.textSecondary,
+                                color: context.colors.textSecondary,
                                 size: 20,
                               ),
                               onPressed: () {
@@ -123,7 +120,7 @@ class _CarsListScreenState extends ConsumerState<CarsListScreen> {
                       style: GoogleFonts.manrope(
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.textPrimary,
+                        color: context.colors.textPrimary,
                       ),
                     ),
                   ],
@@ -137,7 +134,7 @@ class _CarsListScreenState extends ConsumerState<CarsListScreen> {
           Expanded(
             child: Container(
               decoration: BoxDecoration(
-                color: AppColors.surfaceLow,
+                color: context.colors.surfaceLow,
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(40),
                   topRight: Radius.circular(40),
@@ -157,7 +154,7 @@ class _CarsListScreenState extends ConsumerState<CarsListScreen> {
                           style: GoogleFonts.manrope(
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.textPrimary,
+                            color: context.colors.textPrimary,
                           ),
                         ),
                         Text(
@@ -165,7 +162,7 @@ class _CarsListScreenState extends ConsumerState<CarsListScreen> {
                           style: GoogleFonts.manrope(
                             fontSize: 18,
                             fontWeight: FontWeight.w400,
-                            color: AppColors.textSecondary,
+                            color: context.colors.textSecondary,
                           ),
                         ),
                       ],
@@ -176,7 +173,7 @@ class _CarsListScreenState extends ConsumerState<CarsListScreen> {
                       style: GoogleFonts.manrope(
                         fontSize: 16,
                         fontWeight: FontWeight.w400,
-                        color: AppColors.accentLight,
+                        color: context.colors.accentLight,
                       ),
                     ),
                     SizedBox(height: 20),

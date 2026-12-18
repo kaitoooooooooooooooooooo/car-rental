@@ -50,7 +50,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.colors.background,
       body: Center(
         child: FadeTransition(
           opacity: fade,
@@ -59,15 +59,12 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SvgPicture.asset(
-                  'assets/images/app/rivano-logo-blanc.svg',
-                  width: 220,
-                ),
+                SvgPicture.asset(context.colors.logo, width: 220),
                 const SizedBox(height: 16),
                 Text(
                   'Premium car rental',
                   style: GoogleFonts.manrope(
-                    color: AppColors.textSecondary,
+                    color: context.colors.textSecondary,
                     fontSize: 14,
                     letterSpacing: 2,
                   ),

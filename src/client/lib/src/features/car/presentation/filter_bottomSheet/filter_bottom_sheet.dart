@@ -18,13 +18,13 @@ class FilterBottomsheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return RawMaterialButton(
-      splashColor: AppColors.accentSoft,
+      splashColor: context.colors.accentSoft,
       onPressed: () {
         ref
             .read(draftFilterProvider.notifier)
             .replaceWith(ref.read(carFilterProvider));
         showModalBottomSheet(
-          backgroundColor: AppColors.surfaceLow,
+          backgroundColor: context.colors.surfaceLow,
           context: context,
           isScrollControlled: true,
           builder: (context) {
@@ -57,9 +57,9 @@ class FilterBottomsheet extends ConsumerWidget {
                                 hoverColor: Colors.transparent,
                                 splashColor: Colors.transparent,
                                 highlightColor: Colors.transparent,
-                                icon: const Icon(
+                                icon: Icon(
                                   Icons.clear,
-                                  color: AppColors.textPrimary,
+                                  color: context.colors.textPrimary,
                                   size: 20,
                                 ),
                                 onPressed: () => Navigator.pop(context),
@@ -70,7 +70,7 @@ class FilterBottomsheet extends ConsumerWidget {
                               style: GoogleFonts.manrope(
                                 fontSize: 20,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.textPrimary,
+                                color: context.colors.textPrimary,
                               ),
                             ),
                           ],
@@ -78,7 +78,7 @@ class FilterBottomsheet extends ConsumerWidget {
                         SizedBox(
                           height: 20,
                           child: Divider(
-                            color: AppColors.borderSubtle,
+                            color: context.colors.borderSubtle,
                             thickness: 1,
                           ),
                         ),
@@ -91,7 +91,7 @@ class FilterBottomsheet extends ConsumerWidget {
                               style: GoogleFonts.manrope(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.textPrimary,
+                                color: context.colors.textPrimary,
                               ),
                             ),
                           ],
@@ -102,7 +102,7 @@ class FilterBottomsheet extends ConsumerWidget {
                         SizedBox(
                           height: 20,
                           child: Divider(
-                            color: AppColors.borderSubtle,
+                            color: context.colors.borderSubtle,
                             thickness: 1,
                           ),
                         ),
@@ -115,7 +115,7 @@ class FilterBottomsheet extends ConsumerWidget {
                               style: GoogleFonts.manrope(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.textPrimary,
+                                color: context.colors.textPrimary,
                               ),
                             ),
                           ],
@@ -125,7 +125,7 @@ class FilterBottomsheet extends ConsumerWidget {
                         SizedBox(
                           height: 20,
                           child: Divider(
-                            color: AppColors.borderSubtle,
+                            color: context.colors.borderSubtle,
                             thickness: 1,
                           ),
                         ),
@@ -140,7 +140,7 @@ class FilterBottomsheet extends ConsumerWidget {
                               style: GoogleFonts.manrope(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w400,
-                                color: AppColors.textPrimary,
+                                color: context.colors.textPrimary,
                               ),
                             ),
                             const DatePicker(),
@@ -155,7 +155,7 @@ class FilterBottomsheet extends ConsumerWidget {
                               style: GoogleFonts.manrope(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w400,
-                                color: AppColors.textPrimary,
+                                color: context.colors.textPrimary,
                               ),
                             ),
                           ],
@@ -166,7 +166,7 @@ class FilterBottomsheet extends ConsumerWidget {
                         SizedBox(
                           height: 20,
                           child: Divider(
-                            color: AppColors.borderSubtle,
+                            color: context.colors.borderSubtle,
                             thickness: 1,
                           ),
                         ),
@@ -179,7 +179,7 @@ class FilterBottomsheet extends ConsumerWidget {
                               style: GoogleFonts.manrope(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.textPrimary,
+                                color: context.colors.textPrimary,
                               ),
                             ),
                           ],
@@ -198,7 +198,7 @@ class FilterBottomsheet extends ConsumerWidget {
                                   style: GoogleFonts.manrope(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w400,
-                                    color: AppColors.textPrimary,
+                                    color: context.colors.textPrimary,
                                   ),
                                 ),
                                 StarRatingWidget(
@@ -219,7 +219,7 @@ class FilterBottomsheet extends ConsumerWidget {
                         SizedBox(
                           height: 20,
                           child: Divider(
-                            color: AppColors.borderSubtle,
+                            color: context.colors.borderSubtle,
                             thickness: 1,
                           ),
                         ),
@@ -232,15 +232,15 @@ class FilterBottomsheet extends ConsumerWidget {
                                   .read(draftFilterProvider.notifier)
                                   .clearAll(),
                               style: TextButton.styleFrom(
-                                foregroundColor: AppColors.textPrimary,
-                                overlayColor: AppColors.textPrimary,
+                                foregroundColor: context.colors.textPrimary,
+                                overlayColor: context.colors.textPrimary,
                               ),
                               child: Text(
                                 'Clear All',
                                 style: GoogleFonts.manrope(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700,
-                                  color: AppColors.textPrimary,
+                                  color: context.colors.textPrimary,
                                 ),
                               ),
                             ),
@@ -260,11 +260,12 @@ class FilterBottomsheet extends ConsumerWidget {
                                 );
                                 return ElevatedButton(
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: AppColors.accent,
-                                    foregroundColor: AppColors.onAccent,
-                                    disabledBackgroundColor: AppColors.surface,
+                                    backgroundColor: context.colors.accent,
+                                    foregroundColor: context.colors.onAccent,
+                                    disabledBackgroundColor:
+                                        context.colors.surface,
                                     disabledForegroundColor:
-                                        AppColors.textMuted,
+                                        context.colors.textMuted,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(50),
                                     ),
@@ -285,10 +286,10 @@ class FilterBottomsheet extends ConsumerWidget {
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         if (hasNoCars) ...[
-                                          const Icon(
+                                          Icon(
                                             Icons.search_off_rounded,
                                             size: 18,
-                                            color: AppColors.textMuted,
+                                            color: context.colors.textMuted,
                                           ),
                                           const SizedBox(width: 6),
                                         ],
@@ -298,8 +299,8 @@ class FilterBottomsheet extends ConsumerWidget {
                                             fontSize: 16,
                                             fontWeight: FontWeight.w500,
                                             color: hasNoCars
-                                                ? AppColors.textMuted
-                                                : AppColors.onAccent,
+                                                ? context.colors.textMuted
+                                                : context.colors.onAccent,
                                           ),
                                         ),
                                       ],
@@ -320,11 +321,11 @@ class FilterBottomsheet extends ConsumerWidget {
         );
       },
       elevation: 2.0,
-      fillColor: AppColors.accent,
+      fillColor: context.colors.accent,
       padding: EdgeInsets.all(15.0),
       shape: CircleBorder(),
       constraints: BoxConstraints(minWidth: 0.0),
-      child: Icon(Icons.tune, size: 26.0, color: AppColors.onAccent),
+      child: Icon(Icons.tune, size: 26.0, color: context.colors.onAccent),
     );
   }
 }

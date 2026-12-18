@@ -48,7 +48,7 @@ class RangeSelector extends ConsumerWidget {
       error: (error, stackTrace) => Center(
         child: Text(
           'Error: $error',
-          style: const TextStyle(color: AppColors.error),
+          style: TextStyle(color: context.colors.error),
         ),
       ),
       data: (cars) {
@@ -91,7 +91,7 @@ class RangeSelector extends ConsumerWidget {
             SfRangeSelector(
               min: scale.axisMin,
               max: scale.axisMax,
-              activeColor: AppColors.accentLight,
+              activeColor: context.colors.accentLight,
               initialValues: SfRangeValues(currentStart, currentEnd),
               interval: scale.labelStep,
               stepSize: _sliderStep,
@@ -128,7 +128,7 @@ class RangeSelector extends ConsumerWidget {
                       dataSource: chartData,
                       xValueMapper: (ChartData data, _) => data.x,
                       yValueMapper: (ChartData data, _) => data.y,
-                      color: AppColors.textPrimary,
+                      color: context.colors.textPrimary,
                       width: 0.9,
                       spacing: 0.1,
                       borderRadius: const BorderRadius.only(
@@ -227,13 +227,13 @@ class _PriceBadge extends StatelessWidget {
           style: GoogleFonts.manrope(
             fontSize: 12,
             fontWeight: FontWeight.w500,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
         ),
         gapH8,
         Container(
           decoration: BoxDecoration(
-            border: Border.all(color: AppColors.stoke, width: 1),
+            border: Border.all(color: context.colors.stoke, width: 1),
             borderRadius: BorderRadius.circular(50),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
@@ -242,7 +242,7 @@ class _PriceBadge extends StatelessWidget {
             style: GoogleFonts.manrope(
               fontSize: 14,
               fontWeight: FontWeight.w500,
-              color: AppColors.textSecondary,
+              color: context.colors.textSecondary,
             ),
           ),
         ),

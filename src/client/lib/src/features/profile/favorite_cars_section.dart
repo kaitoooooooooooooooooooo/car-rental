@@ -22,7 +22,7 @@ class FavoriteCarsSection extends ConsumerWidget {
           Text(
             'Favorite Cars',
             style: GoogleFonts.manrope(
-              color: AppColors.textPrimary,
+              color: context.colors.textPrimary,
               fontSize: 18,
               fontWeight: FontWeight.w700,
             ),
@@ -37,21 +37,21 @@ class FavoriteCarsSection extends ConsumerWidget {
                   width: double.infinity,
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: AppColors.surface,
+                    color: context.colors.surface,
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.favorite_border,
-                        color: AppColors.textSecondary,
+                        color: context.colors.textSecondary,
                       ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
                           'No favorite cars yet. Tap the heart on a car to add it here.',
                           style: GoogleFonts.manrope(
-                            color: AppColors.textSecondary,
+                            color: context.colors.textSecondary,
                             fontSize: 13,
                           ),
                         ),

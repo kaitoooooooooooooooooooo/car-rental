@@ -18,7 +18,7 @@ class CarCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: context.colors.surface,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
@@ -32,7 +32,7 @@ class CarCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.manrope(
-                      color: AppColors.textPrimary,
+                      color: context.colors.textPrimary,
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
                     ),
@@ -41,13 +41,13 @@ class CarCard extends StatelessWidget {
                 Icon(
                   Icons.star_rounded,
                   size: 16,
-                  color: AppColors.accentLight,
+                  color: context.colors.accentLight,
                 ),
                 const SizedBox(width: 2),
                 Text(
                   car.note.moyenne.toString(),
                   style: GoogleFonts.manrope(
-                    color: AppColors.textPrimary,
+                    color: context.colors.textPrimary,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
@@ -58,10 +58,10 @@ class CarCard extends StatelessWidget {
             Row(
               spacing: 4,
               children: [
-                const Icon(
+                Icon(
                   Icons.location_on_outlined,
                   size: 14,
-                  color: AppColors.textSecondary,
+                  color: context.colors.textSecondary,
                 ),
                 Expanded(
                   child: Text(
@@ -69,7 +69,7 @@ class CarCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.manrope(
-                      color: AppColors.textSecondary,
+                      color: context.colors.textSecondary,
                       fontSize: 12,
                     ),
                   ),
@@ -79,10 +79,10 @@ class CarCard extends StatelessWidget {
             Expanded(
               child: Center(
                 child: car.photos.isEmpty
-                    ? const Icon(
+                    ? Icon(
                         Icons.directions_car,
                         size: 60,
-                        color: AppColors.textMuted,
+                        color: context.colors.textMuted,
                       )
                     : Image.asset(car.photos.first.url, fit: BoxFit.contain),
               ),
@@ -96,7 +96,7 @@ class CarCard extends StatelessWidget {
                         TextSpan(
                           text: '${car.tarifs.devise} ${car.tarifs.jour}',
                           style: GoogleFonts.manrope(
-                            color: AppColors.textPrimary,
+                            color: context.colors.textPrimary,
                             fontSize: 16,
                             fontWeight: FontWeight.w800,
                           ),
@@ -104,7 +104,7 @@ class CarCard extends StatelessWidget {
                         TextSpan(
                           text: ' /day',
                           style: GoogleFonts.manrope(
-                            color: AppColors.textSecondary,
+                            color: context.colors.textSecondary,
                             fontSize: 11,
                           ),
                         ),
@@ -115,14 +115,14 @@ class CarCard extends StatelessWidget {
                 Container(
                   width: 34,
                   height: 34,
-                  decoration: const BoxDecoration(
-                    color: AppColors.accent,
+                  decoration: BoxDecoration(
+                    color: context.colors.accent,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.arrow_outward_rounded,
                     size: 18,
-                    color: AppColors.onAccent,
+                    color: context.colors.onAccent,
                   ),
                 ),
               ],

@@ -12,7 +12,7 @@ class CarReviewsCard extends StatelessWidget {
   final Note note;
   final int nombreLocations;
 
-  Widget _buildStar(int index) {
+  Widget _buildStar(BuildContext context, int index) {
     final double starValue = index + 1;
     IconData icon;
 
@@ -24,7 +24,7 @@ class CarReviewsCard extends StatelessWidget {
       icon = Icons.star_outline_rounded;
     }
 
-    return Icon(icon, size: 20, color: AppColors.accentLight);
+    return Icon(icon, size: 20, color: context.colors.accentLight);
   }
 
   @override
@@ -32,16 +32,16 @@ class CarReviewsCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.borderSubtle),
+        border: Border.all(color: context.colors.borderSubtle),
       ),
       child: Row(
         children: [
           Text(
             note.moyenne.toStringAsFixed(1),
             style: AppFonts.title(
-              color: AppColors.textPrimary,
+              color: context.colors.textPrimary,
               fontSize: 36,
               fontWeight: FontWeight.w800,
             ),
@@ -51,12 +51,17 @@ class CarReviewsCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(children: List.generate(5, (index) => _buildStar(index))),
+                Row(
+                  children: List.generate(
+                    5,
+                    (index) => _buildStar(context, index),
+                  ),
+                ),
                 const SizedBox(height: 4),
                 Text(
                   '${note.nombre} reviews · $nombreLocations rentals',
                   style: AppFonts.body(
-                    color: AppColors.textSecondary,
+                    color: context.colors.textSecondary,
                     fontSize: 13,
                   ),
                 ),

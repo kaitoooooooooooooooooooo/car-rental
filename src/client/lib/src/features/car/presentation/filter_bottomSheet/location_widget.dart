@@ -48,38 +48,38 @@ class _LocationWidgetState extends ConsumerState<LocationWidget> {
           GoogleFonts.manrope(
             fontSize: 14,
             fontWeight: FontWeight.w500,
-            color: AppColors.textPrimary,
+            color: context.colors.textPrimary,
           ),
         ),
         hintStyle: WidgetStatePropertyAll(
           GoogleFonts.manrope(
             fontSize: 14,
             fontWeight: FontWeight.w400,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
         ),
-        leading: const Icon(
+        leading: Icon(
           Icons.location_on_outlined,
-          color: AppColors.textSecondary,
+          color: context.colors.textSecondary,
           size: 22,
         ),
         padding: const WidgetStatePropertyAll<EdgeInsets>(
           EdgeInsets.symmetric(horizontal: 16),
         ),
-        backgroundColor: WidgetStatePropertyAll(AppColors.surface),
+        backgroundColor: WidgetStatePropertyAll(context.colors.surface),
         elevation: const WidgetStatePropertyAll(0),
         shape: WidgetStatePropertyAll(
           RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
-            side: BorderSide(color: AppColors.stoke),
+            side: BorderSide(color: context.colors.stoke),
           ),
         ),
         trailing: [
           if (location.isNotEmpty)
             IconButton(
-              icon: const Icon(
+              icon: Icon(
                 Icons.clear,
-                color: AppColors.textSecondary,
+                color: context.colors.textSecondary,
                 size: 20,
               ),
               onPressed: () {

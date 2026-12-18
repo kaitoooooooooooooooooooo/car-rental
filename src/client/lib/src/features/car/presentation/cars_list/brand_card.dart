@@ -84,10 +84,10 @@ class _BrandItem extends StatelessWidget {
         margin: const EdgeInsets.only(right: 8),
         padding: EdgeInsets.symmetric(horizontal: hasIcon ? 14 : 22),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.accent : AppColors.surface,
+          color: isSelected ? context.colors.accent : context.colors.surface,
           borderRadius: BorderRadius.circular(100),
           border: Border.all(
-            color: isSelected ? AppColors.accent : AppColors.stoke,
+            color: isSelected ? context.colors.accent : context.colors.stoke,
           ),
         ),
         child: Row(
@@ -106,7 +106,9 @@ class _BrandItem extends StatelessWidget {
               style: GoogleFonts.manrope(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: isSelected ? AppColors.onAccent : AppColors.textPrimary,
+                color: isSelected
+                    ? context.colors.onAccent
+                    : context.colors.textPrimary,
               ),
             ),
           ],

@@ -90,9 +90,9 @@ class _CarLocationMapState extends State<CarLocationMap> {
 
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.borderSubtle),
+        border: Border.all(color: context.colors.borderSubtle),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -105,7 +105,7 @@ class _CarLocationMapState extends State<CarLocationMap> {
                     child: Text(
                       error!,
                       style: AppFonts.body(
-                        color: AppColors.textMuted,
+                        color: context.colors.textMuted,
                         fontSize: 13,
                       ),
                     ),
@@ -130,7 +130,7 @@ class _CarLocationMapState extends State<CarLocationMap> {
                 Icon(
                   Icons.location_on_outlined,
                   size: 20,
-                  color: AppColors.accentLight,
+                  color: context.colors.accentLight,
                 ),
                 const SizedBox(width: 8),
                 Expanded(
@@ -140,7 +140,7 @@ class _CarLocationMapState extends State<CarLocationMap> {
                       Text(
                         localisation.pointRetrait,
                         style: AppFonts.title(
-                          color: AppColors.textPrimary,
+                          color: context.colors.textPrimary,
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                         ),
@@ -150,7 +150,7 @@ class _CarLocationMapState extends State<CarLocationMap> {
                         '${localisation.codePostal} '
                         '${localisation.ville}',
                         style: AppFonts.body(
-                          color: AppColors.textSecondary,
+                          color: context.colors.textSecondary,
                           fontSize: 13,
                         ),
                       ),

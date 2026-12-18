@@ -60,22 +60,22 @@ class DatePicker extends ConsumerWidget {
       calendarType: CalendarDatePicker2Type.range,
       firstDate: DateTime.now(),
       lastDate: DateTime.now().add(const Duration(days: 365 * 10)),
-      selectedDayHighlightColor: AppColors.accent,
-      daySplashColor: AppColors.accentSoft,
-      dayTextStyle: const TextStyle(
-        color: AppColors.textPrimary,
+      selectedDayHighlightColor: context.colors.accent,
+      daySplashColor: context.colors.accentSoft,
+      dayTextStyle: TextStyle(
+        color: context.colors.textPrimary,
         fontWeight: FontWeight.w600,
       ),
-      selectedDayTextStyle: const TextStyle(
-        color: AppColors.onAccent,
+      selectedDayTextStyle: TextStyle(
+        color: context.colors.onAccent,
         fontWeight: FontWeight.w700,
       ),
-      weekdayLabelTextStyle: const TextStyle(
-        color: AppColors.textSecondary,
+      weekdayLabelTextStyle: TextStyle(
+        color: context.colors.textSecondary,
         fontWeight: FontWeight.bold,
       ),
-      controlsTextStyle: const TextStyle(
-        color: AppColors.textPrimary,
+      controlsTextStyle: TextStyle(
+        color: context.colors.textPrimary,
         fontSize: 15,
         fontWeight: FontWeight.bold,
       ),
@@ -83,9 +83,9 @@ class DatePicker extends ConsumerWidget {
       closeDialogOnCancelTapped: true,
       firstDayOfWeek: 1,
       rangeBidirectional: true,
-      selectedRangeHighlightColor: AppColors.accentSoft,
-      selectedRangeDayTextStyle: const TextStyle(
-        color: AppColors.textPrimary,
+      selectedRangeHighlightColor: context.colors.accentSoft,
+      selectedRangeDayTextStyle: TextStyle(
+        color: context.colors.textPrimary,
         fontWeight: FontWeight.w700,
       ),
     );
@@ -96,7 +96,7 @@ class DatePicker extends ConsumerWidget {
       dialogSize: const Size(325, 400),
       borderRadius: BorderRadius.circular(16),
       value: currentDates,
-      dialogBackgroundColor: AppColors.surface,
+      dialogBackgroundColor: context.colors.surface,
     );
 
     if (values != null) {
@@ -161,8 +161,8 @@ class DatePicker extends ConsumerWidget {
         ),
         child: Text(
           label,
-          style: const TextStyle(
-            color: AppColors.textSecondary,
+          style: TextStyle(
+            color: context.colors.textSecondary,
             fontWeight: FontWeight.w400,
           ),
         ),
@@ -180,21 +180,21 @@ class DatePicker extends ConsumerWidget {
             minimumSize: Size.zero,
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
-          icon: const Icon(
+          icon: Icon(
             Icons.access_time,
             size: 16,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
           label: Text(
             _formatTime(filter.startTime),
-            style: const TextStyle(
-              color: AppColors.textSecondary,
+            style: TextStyle(
+              color: context.colors.textSecondary,
               fontWeight: FontWeight.w400,
             ),
           ),
         ),
         gapW8,
-        const Text('-', style: TextStyle(color: AppColors.stoke)),
+        Text('-', style: TextStyle(color: context.colors.stoke)),
         gapW8,
         OutlinedButton.icon(
           onPressed: () => _openEndTimeDialog(context, ref),
@@ -204,15 +204,15 @@ class DatePicker extends ConsumerWidget {
             minimumSize: Size.zero,
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
-          icon: const Icon(
+          icon: Icon(
             Icons.access_time,
             size: 16,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
           label: Text(
             _formatTime(filter.endTime),
-            style: const TextStyle(
-              color: AppColors.textSecondary,
+            style: TextStyle(
+              color: context.colors.textSecondary,
               fontWeight: FontWeight.w400,
             ),
           ),

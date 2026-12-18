@@ -20,7 +20,7 @@ class FeaturedCarCard extends StatelessWidget {
         height: 210,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: context.colors.surface,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Stack(
@@ -29,10 +29,10 @@ class FeaturedCarCard extends StatelessWidget {
               top: 40,
               bottom: 16,
               child: car.photos.isEmpty
-                  ? const Icon(
+                  ? Icon(
                       Icons.directions_car,
                       size: 100,
-                      color: AppColors.textMuted,
+                      color: context.colors.textMuted,
                     )
                   : Image.asset(car.photos.first.url, fit: BoxFit.contain),
             ),
@@ -50,7 +50,7 @@ class FeaturedCarCard extends StatelessWidget {
                         style: GoogleFonts.manrope(
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
-                          color: AppColors.textPrimary,
+                          color: context.colors.textPrimary,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -58,7 +58,7 @@ class FeaturedCarCard extends StatelessWidget {
                         '${car.tarifs.devise} ${car.tarifs.jour} / day',
                         style: GoogleFonts.manrope(
                           fontSize: 13,
-                          color: AppColors.textSecondary,
+                          color: context.colors.textSecondary,
                         ),
                       ),
                     ],
@@ -89,23 +89,23 @@ class FeaturedCarCard extends StatelessWidget {
                   vertical: 6,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceLow,
+                  color: context.colors.surfaceLow,
                   borderRadius: BorderRadius.circular(100),
                 ),
                 child: Row(
                   spacing: 6,
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.my_location_rounded,
                       size: 14,
-                      color: AppColors.textSecondary,
+                      color: context.colors.textSecondary,
                     ),
                     Text(
                       car.localisation.ville,
                       style: GoogleFonts.manrope(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary,
+                        color: context.colors.textPrimary,
                       ),
                     ),
                   ],
@@ -130,19 +130,19 @@ class SpecBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: AppColors.surfaceLow,
+        color: context.colors.surfaceLow,
         borderRadius: BorderRadius.circular(100),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         spacing: 6,
         children: [
-          Icon(icon, size: 14, color: AppColors.textSecondary),
+          Icon(icon, size: 14, color: context.colors.textSecondary),
           Text(
             label,
             style: GoogleFonts.manrope(
               fontSize: 12,
-              color: AppColors.textPrimary,
+              color: context.colors.textPrimary,
             ),
           ),
         ],

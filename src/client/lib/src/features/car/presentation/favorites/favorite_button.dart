@@ -16,8 +16,8 @@ class FavoriteButton extends ConsumerWidget {
     );
 
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.surfaceLow,
+      decoration: BoxDecoration(
+        color: context.colors.surfaceLow,
         shape: BoxShape.circle,
       ),
       child: IconButton(
@@ -27,7 +27,7 @@ class FavoriteButton extends ConsumerWidget {
         },
         icon: Icon(
           isFavorite ? Icons.favorite : Icons.favorite_border,
-          color: isFavorite ? AppColors.error : AppColors.textPrimary,
+          color: isFavorite ? context.colors.error : context.colors.textPrimary,
         ),
       ),
     );

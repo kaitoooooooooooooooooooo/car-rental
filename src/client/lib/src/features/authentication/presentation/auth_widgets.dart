@@ -26,8 +26,10 @@ class AuthScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final glow = Theme.of(context).brightness == Brightness.light ? 0.3 : 1.0;
+
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.colors.background,
       body: Stack(
         children: [
           Positioned(
@@ -41,9 +43,9 @@ class AuthScaffold extends StatelessWidget {
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: [
-                      AppColors.accent,
-                      AppColors.accent.withValues(alpha: 0.45),
-                      AppColors.accent.withValues(alpha: 0),
+                      context.colors.accent.withValues(alpha: glow),
+                      context.colors.accent.withValues(alpha: 0.45 * glow),
+                      context.colors.accent.withValues(alpha: 0),
                     ],
                     stops: const [0, 0.45, 1],
                   ),
@@ -70,7 +72,7 @@ class AuthScaffold extends StatelessWidget {
                               Align(
                                 alignment: Alignment.centerLeft,
                                 child: SvgPicture.asset(
-                                  'assets/images/app/rivano-logo-blanc.svg',
+                                  context.colors.logo,
                                   width: 150,
                                 ),
                               ),
@@ -78,7 +80,7 @@ class AuthScaffold extends StatelessWidget {
                               Text(
                                 title,
                                 style: AppFonts.title(
-                                  color: AppColors.textPrimary,
+                                  color: context.colors.textPrimary,
                                   fontSize: 32,
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -87,7 +89,7 @@ class AuthScaffold extends StatelessWidget {
                               Text(
                                 subtitle,
                                 style: AppFonts.body(
-                                  color: AppColors.textSecondary,
+                                  color: context.colors.textSecondary,
                                   fontSize: 16,
                                 ),
                               ),
@@ -159,17 +161,24 @@ class _AuthTextFieldState extends State<AuthTextField> {
       onFieldSubmitted: widget.onSubmitted,
       autocorrect: !widget.isPassword,
       enableSuggestions: !widget.isPassword,
-      style: AppFonts.body(color: AppColors.textPrimary, fontSize: 15),
+      style: AppFonts.body(color: context.colors.textPrimary, fontSize: 15),
       decoration: InputDecoration(
         filled: true,
-        fillColor: AppColors.surface,
+        fillColor: context.colors.surface,
         hintText: widget.hint,
-        hintStyle: AppFonts.body(color: AppColors.textSecondary, fontSize: 15),
-        errorStyle: AppFonts.body(color: AppColors.error, fontSize: 12),
+        hintStyle: AppFonts.body(
+          color: context.colors.textSecondary,
+          fontSize: 15,
+        ),
+        errorStyle: AppFonts.body(color: context.colors.error, fontSize: 12),
         contentPadding: const EdgeInsets.symmetric(vertical: 18),
         prefixIcon: Padding(
           padding: const EdgeInsets.only(left: 17, right: 12),
-          child: Icon(widget.icon, size: 22, color: AppColors.textSecondary),
+          child: Icon(
+            widget.icon,
+            size: 22,
+            color: context.colors.textSecondary,
+          ),
         ),
         prefixIconConstraints: const BoxConstraints(minWidth: 51),
         suffixIcon: widget.isPassword
@@ -180,14 +189,14 @@ class _AuthTextFieldState extends State<AuthTextField> {
                       ? Icons.visibility_off_outlined
                       : Icons.visibility_outlined,
                   size: 22,
-                  color: AppColors.textSecondary,
+                  color: context.colors.textSecondary,
                 ),
               )
             : null,
-        enabledBorder: border(AppColors.stoke),
-        focusedBorder: border(AppColors.textSecondary),
-        errorBorder: border(AppColors.error),
-        focusedErrorBorder: border(AppColors.error),
+        enabledBorder: border(context.colors.stoke),
+        focusedBorder: border(context.colors.textSecondary),
+        errorBorder: border(context.colors.error),
+        focusedErrorBorder: border(context.colors.error),
       ),
     );
   }
@@ -218,15 +227,17 @@ class AuthCheckbox extends StatelessWidget {
             width: 20,
             height: 20,
             decoration: BoxDecoration(
-              color: value ? AppColors.accent : Colors.transparent,
+              color: value ? context.colors.accent : Colors.transparent,
               borderRadius: BorderRadius.circular(5),
               border: Border.all(
-                color: value ? AppColors.accent : AppColors.textSecondary,
+                color: value
+                    ? context.colors.accent
+                    : context.colors.textSecondary,
                 width: 1.5,
               ),
             ),
             child: value
-                ? const Icon(Icons.check, size: 14, color: AppColors.onAccent)
+                ? Icon(Icons.check, size: 14, color: context.colors.onAccent)
                 : null,
           ),
           const SizedBox(width: 10),
@@ -256,18 +267,18 @@ class AuthPrimaryButton extends StatelessWidget {
       child: FilledButton(
         onPressed: isLoading ? null : onPressed,
         style: FilledButton.styleFrom(
-          backgroundColor: AppColors.accent,
-          disabledBackgroundColor: AppColors.accent.withValues(alpha: 0.6),
-          foregroundColor: AppColors.onAccent,
+          backgroundColor: context.colors.accent,
+          disabledBackgroundColor: context.colors.accent.withValues(alpha: 0.6),
+          foregroundColor: context.colors.onAccent,
           shape: const StadiumBorder(),
         ),
         child: isLoading
-            ? const SizedBox(
+            ? SizedBox(
                 width: 22,
                 height: 22,
                 child: CircularProgressIndicator(
                   strokeWidth: 2.5,
-                  color: AppColors.onAccent,
+                  color: context.colors.onAccent,
                 ),
               )
             : Text(
@@ -296,8 +307,8 @@ class AuthGoogleButton extends StatelessWidget {
       child: OutlinedButton(
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.textPrimary,
-          side: const BorderSide(color: AppColors.stoke),
+          foregroundColor: context.colors.textPrimary,
+          side: BorderSide(color: context.colors.stoke),
           shape: const StadiumBorder(),
         ),
         child: Row(
@@ -321,8 +332,8 @@ class AuthOrDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const line = Expanded(
-      child: Divider(color: AppColors.borderSubtle, thickness: 1),
+    final line = Expanded(
+      child: Divider(color: context.colors.borderSubtle, thickness: 1),
     );
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 24),
@@ -333,7 +344,10 @@ class AuthOrDivider extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(
               'Or',
-              style: AppFonts.body(color: AppColors.textMuted, fontSize: 12),
+              style: AppFonts.body(
+                color: context.colors.textMuted,
+                fontSize: 12,
+              ),
             ),
           ),
           line,
@@ -364,7 +378,10 @@ class AuthSwitchLink extends StatelessWidget {
         children: [
           Text(
             '$question ',
-            style: AppFonts.body(color: AppColors.textSecondary, fontSize: 14),
+            style: AppFonts.body(
+              color: context.colors.textSecondary,
+              fontSize: 14,
+            ),
           ),
           GestureDetector(
             onTap: onTap,
@@ -373,7 +390,7 @@ class AuthSwitchLink extends StatelessWidget {
               child: Text(
                 action,
                 style: AppFonts.body(
-                  color: AppColors.textPrimary,
+                  color: context.colors.textPrimary,
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
                 ),
@@ -392,12 +409,12 @@ void showAuthMessage(BuildContext context, String message) {
     ..showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: AppColors.surface,
+        backgroundColor: context.colors.surface,
         margin: const EdgeInsets.all(16),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         content: Text(
           message,
-          style: AppFonts.body(color: AppColors.textPrimary),
+          style: AppFonts.body(color: context.colors.textPrimary),
         ),
       ),
     );

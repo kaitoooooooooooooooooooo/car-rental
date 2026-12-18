@@ -11,7 +11,7 @@ class StarRatingWidget extends StatelessWidget {
   final double rating;
   final ValueChanged<double> onRatingChanged;
 
-  Widget _buildStar(int index) {
+  Widget _buildStar(BuildContext context, int index) {
     final double starValue = index + 1;
     IconData icon;
 
@@ -26,7 +26,7 @@ class StarRatingWidget extends StatelessWidget {
     return GestureDetector(
       onTap: () => onRatingChanged(starValue),
       onLongPress: () => onRatingChanged(starValue - 0.5),
-      child: Icon(icon, size: 32, color: AppColors.accentLight),
+      child: Icon(icon, size: 32, color: context.colors.accentLight),
     );
   }
 
@@ -34,7 +34,7 @@ class StarRatingWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
-      children: List.generate(5, (index) => _buildStar(index)),
+      children: List.generate(5, (index) => _buildStar(context, index)),
     );
   }
 }

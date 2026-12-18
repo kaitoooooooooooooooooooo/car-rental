@@ -23,13 +23,13 @@ class CarDetailScreen extends ConsumerWidget {
     return photos.isEmpty ? car.photos : photos;
   }
 
-  Widget _buildSectionTitle(String title) {
+  Widget _buildSectionTitle(BuildContext context, String title) {
     return Padding(
       padding: const EdgeInsets.only(top: 24, bottom: 12),
       child: Text(
         title,
         style: AppFonts.title(
-          color: AppColors.textPrimary,
+          color: context.colors.textPrimary,
           fontSize: 18,
           fontWeight: FontWeight.w700,
         ),
@@ -37,7 +37,7 @@ class CarDetailScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildInfoRow(String label, String value) {
+  Widget _buildInfoRow(BuildContext context, String label, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
@@ -46,14 +46,14 @@ class CarDetailScreen extends ConsumerWidget {
           Text(
             label,
             style: AppFonts.body(
-              color: AppColors.textSecondary,
+              color: context.colors.textSecondary,
               fontSize: 14,
             ),
           ),
           Text(
             value,
             style: AppFonts.body(
-              color: AppColors.textPrimary,
+              color: context.colors.textPrimary,
               fontSize: 14,
               fontWeight: FontWeight.w600,
             ),
@@ -67,7 +67,7 @@ class CarDetailScreen extends ConsumerWidget {
     final conditions = car.conditions;
 
     showModalBottomSheet(
-      backgroundColor: AppColors.surfaceLow,
+      backgroundColor: context.colors.surfaceLow,
       context: context,
       builder: (context) {
         return Padding(
@@ -76,31 +76,41 @@ class CarDetailScreen extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildSectionTitle('Rental conditions'),
-              _buildInfoRow('Minimum age', '${conditions.ageMinimum} years'),
+              _buildSectionTitle(context, 'Rental conditions'),
               _buildInfoRow(
+                context,
+                'Minimum age',
+                '${conditions.ageMinimum} years',
+              ),
+              _buildInfoRow(
+                context,
                 'Licence held for',
                 '${conditions.anneesPermisMinimum} year(s)',
               ),
               _buildInfoRow(
+                context,
                 'Max km / day',
                 '${conditions.kilometrageMaxParJour} km',
               ),
               _buildInfoRow(
+                context,
                 'Driving abroad',
                 conditions.conduiteEtrangerAutorisee
                     ? 'Allowed'
                     : 'Not allowed',
               ),
               _buildInfoRow(
+                context,
                 'Pets',
                 conditions.animauxAutorises ? 'Allowed' : 'Not allowed',
               ),
               _buildInfoRow(
+                context,
                 'Smoking',
                 conditions.fumeurAutorise ? 'Allowed' : 'Not allowed',
               ),
               _buildInfoRow(
+                context,
                 'Deposit',
                 '${car.tarifs.devise} ${car.tarifs.caution}',
               ),
@@ -119,11 +129,11 @@ class CarDetailScreen extends ConsumerWidget {
       data: (cars) =>
           _buildDetail(context, cars.firstWhere((car) => car.id == carId)),
       error: (error, stackTrace) => Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: context.colors.background,
         body: Center(child: Text(error.toString())),
       ),
-      loading: () => const Scaffold(
-        backgroundColor: AppColors.background,
+      loading: () => Scaffold(
+        backgroundColor: context.colors.background,
         body: Center(child: CircularProgressIndicator()),
       ),
     );
@@ -134,7 +144,7 @@ class CarDetailScreen extends ConsumerWidget {
     final tarifs = car.tarifs;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.colors.background,
       body: ListView(
         padding: EdgeInsets.zero,
         children: [
@@ -145,15 +155,15 @@ class CarDetailScreen extends ConsumerWidget {
                 top: MediaQuery.of(context).padding.top + 8,
                 left: 16,
                 child: Container(
-                  decoration: const BoxDecoration(
-                    color: AppColors.surface,
+                  decoration: BoxDecoration(
+                    color: context.colors.surface,
                     shape: BoxShape.circle,
                   ),
                   child: IconButton(
                     onPressed: () => context.pop(),
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.chevron_left,
-                      color: AppColors.textPrimary,
+                      color: context.colors.textPrimary,
                     ),
                   ),
                 ),
@@ -177,7 +187,7 @@ class CarDetailScreen extends ConsumerWidget {
                       child: Text(
                         '${car.marque} ${car.modele}',
                         style: AppFonts.title(
-                          color: AppColors.textPrimary,
+                          color: context.colors.textPrimary,
                           fontSize: 22,
                           fontWeight: FontWeight.w800,
                         ),
@@ -189,7 +199,7 @@ class CarDetailScreen extends ConsumerWidget {
                           TextSpan(
                             text: '${tarifs.devise} ${tarifs.jour}',
                             style: AppFonts.title(
-                              color: AppColors.textPrimary,
+                              color: context.colors.textPrimary,
                               fontSize: 18,
                               fontWeight: FontWeight.w800,
                             ),
@@ -197,7 +207,7 @@ class CarDetailScreen extends ConsumerWidget {
                           TextSpan(
                             text: '/day',
                             style: AppFonts.body(
-                              color: AppColors.textSecondary,
+                              color: context.colors.textSecondary,
                               fontSize: 14,
                             ),
                           ),
@@ -209,7 +219,7 @@ class CarDetailScreen extends ConsumerWidget {
                 Text(
                   '${car.annee} Model',
                   style: AppFonts.body(
-                    color: AppColors.textSecondary,
+                    color: context.colors.textSecondary,
                     fontSize: 14,
                   ),
                 ),
@@ -220,37 +230,37 @@ class CarDetailScreen extends ConsumerWidget {
                   child: Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: AppColors.accentSoft,
+                      color: context.colors.accentSoft,
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.info_outline,
                           size: 18,
-                          color: AppColors.textPrimary,
+                          color: context.colors.textPrimary,
                         ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
                             'Check rental conditions before using the car',
                             style: AppFonts.body(
-                              color: AppColors.textPrimary,
+                              color: context.colors.textPrimary,
                               fontSize: 13,
                             ),
                           ),
                         ),
-                        const Icon(
+                        Icon(
                           Icons.chevron_right,
                           size: 18,
-                          color: AppColors.textPrimary,
+                          color: context.colors.textPrimary,
                         ),
                       ],
                     ),
                   ),
                 ),
 
-                _buildSectionTitle('Car Features'),
+                _buildSectionTitle(context, 'Car Features'),
                 GridView.count(
                   crossAxisCount: 2,
                   shrinkWrap: true,
@@ -293,7 +303,7 @@ class CarDetailScreen extends ConsumerWidget {
                   ],
                 ),
 
-                _buildSectionTitle('Rental Plan'),
+                _buildSectionTitle(context, 'Rental Plan'),
                 RentalPlanTile(
                   title: 'Daily Plan',
                   price: '${tarifs.devise} ${tarifs.jour}/day',
@@ -309,10 +319,9 @@ class CarDetailScreen extends ConsumerWidget {
                   price: '${tarifs.devise} ${tarifs.mois}/month',
                 ),
 
-                // _buildSectionTitle('Location'),
+                // _buildSectionTitle(context, 'Location'),
                 // CarLocationMap(carId: car.id, localisation: car.localisation),
-
-                _buildSectionTitle('Reviews'),
+                _buildSectionTitle(context, 'Reviews'),
                 CarReviewsCard(
                   note: car.note,
                   nombreLocations: car.nombreLocations,
@@ -328,8 +337,8 @@ class CarDetailScreen extends ConsumerWidget {
           child: FilledButton(
             onPressed: () {},
             style: FilledButton.styleFrom(
-              backgroundColor: AppColors.accent,
-              foregroundColor: AppColors.onAccent,
+              backgroundColor: context.colors.accent,
+              foregroundColor: context.colors.onAccent,
               minimumSize: const Size.fromHeight(52),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
@@ -337,10 +346,7 @@ class CarDetailScreen extends ConsumerWidget {
             ),
             child: Text(
               'Book Now',
-              style: AppFonts.title(
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-              ),
+              style: AppFonts.title(fontSize: 16, fontWeight: FontWeight.w700),
             ),
           ),
         ),

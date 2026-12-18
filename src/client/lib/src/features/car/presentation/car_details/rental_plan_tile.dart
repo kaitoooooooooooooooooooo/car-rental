@@ -12,7 +12,7 @@ class RentalPlanTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
@@ -21,13 +21,13 @@ class RentalPlanTile extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: AppColors.accentSoft,
+              color: context.colors.accentSoft,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.calendar_month_outlined,
               size: 20,
-              color: AppColors.textPrimary,
+              color: context.colors.textPrimary,
             ),
           ),
           const SizedBox(width: 12),
@@ -38,7 +38,7 @@ class RentalPlanTile extends StatelessWidget {
                 Text(
                   title,
                   style: AppFonts.title(
-                    color: AppColors.textPrimary,
+                    color: context.colors.textPrimary,
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
                   ),
@@ -46,14 +46,14 @@ class RentalPlanTile extends StatelessWidget {
                 Text(
                   price,
                   style: AppFonts.body(
-                    color: AppColors.textSecondary,
+                    color: context.colors.textSecondary,
                     fontSize: 12,
                   ),
                 ),
               ],
             ),
           ),
-          const Icon(Icons.add, size: 20, color: AppColors.textPrimary),
+          Icon(Icons.add, size: 20, color: context.colors.textPrimary),
         ],
       ),
     );

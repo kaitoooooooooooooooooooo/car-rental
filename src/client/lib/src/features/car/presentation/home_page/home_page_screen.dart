@@ -34,7 +34,7 @@ class _HomePageScreenState extends ConsumerState<HomePageScreen> {
 
     return Scaffold(
       extendBody: true,
-      backgroundColor: AppColors.background,
+      backgroundColor: context.colors.background,
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -53,7 +53,7 @@ class _HomePageScreenState extends ConsumerState<HomePageScreen> {
                               style: GoogleFonts.manrope(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,
-                                color: AppColors.textSecondary,
+                                color: context.colors.textSecondary,
                               ),
                             ),
                             const SizedBox(height: 4),
@@ -62,7 +62,7 @@ class _HomePageScreenState extends ConsumerState<HomePageScreen> {
                               style: GoogleFonts.manrope(
                                 fontSize: 28,
                                 fontWeight: FontWeight.w800,
-                                color: AppColors.textPrimary,
+                                color: context.colors.textPrimary,
                               ),
                             ),
                           ],
@@ -86,7 +86,7 @@ class _HomePageScreenState extends ConsumerState<HomePageScreen> {
                               style: GoogleFonts.manrope(
                                 fontSize: 22,
                                 fontWeight: FontWeight.w800,
-                                color: AppColors.textPrimary,
+                                color: context.colors.textPrimary,
                               ),
                             ),
                             const SizedBox(height: 2),
@@ -95,7 +95,7 @@ class _HomePageScreenState extends ConsumerState<HomePageScreen> {
                               style: GoogleFonts.manrope(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
-                                color: AppColors.textSecondary,
+                                color: context.colors.textSecondary,
                               ),
                             ),
                           ],
@@ -106,8 +106,8 @@ class _HomePageScreenState extends ConsumerState<HomePageScreen> {
                             .read(tabIndexProvider.notifier)
                             .select(searchTab),
                         style: TextButton.styleFrom(
-                          backgroundColor: AppColors.accent,
-                          foregroundColor: AppColors.onAccent,
+                          backgroundColor: context.colors.accent,
+                          foregroundColor: context.colors.onAccent,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 14,
                             vertical: 8,

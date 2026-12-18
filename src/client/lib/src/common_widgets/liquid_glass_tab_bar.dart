@@ -121,7 +121,7 @@ class _LiquidGlassTabBarState extends State<LiquidGlassTabBar>
                                   painter: GlassRimPainter(intensity: 0.5),
                                   child: Container(
                                     decoration: BoxDecoration(
-                                      color: AppColors.accentSoft,
+                                      color: context.colors.accentSoft,
                                       borderRadius: BorderRadius.circular(100),
                                     ),
                                   ),
@@ -133,8 +133,8 @@ class _LiquidGlassTabBarState extends State<LiquidGlassTabBar>
                             widget.items[_search].icon,
                             size: 26,
                             color: _searchSelected
-                                ? AppColors.accentLight
-                                : AppColors.textPrimary,
+                                ? context.colors.accentLight
+                                : context.colors.textPrimary,
                           ),
                         ],
                       ),
@@ -193,7 +193,7 @@ class _LiquidGlassTabBarState extends State<LiquidGlassTabBar>
                       decoration: BoxDecoration(
                         color: _dragging
                             ? Colors.white.withValues(alpha: 0.10)
-                            : AppColors.accentSoft,
+                            : context.colors.accentSoft,
                         borderRadius: BorderRadius.circular(100),
                       ),
                     ),
@@ -224,7 +224,11 @@ class _LiquidGlassTabBarState extends State<LiquidGlassTabBar>
   }
 
   Widget _tab(LiquidGlassTabItem item, double t, VoidCallback onTap) {
-    final color = Color.lerp(AppColors.textPrimary, AppColors.accentLight, t)!;
+    final color = Color.lerp(
+      context.colors.textPrimary,
+      context.colors.accentLight,
+      t,
+    )!;
     final selected = t > 0.5;
 
     return GestureDetector(

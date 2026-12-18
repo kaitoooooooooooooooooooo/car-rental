@@ -31,7 +31,7 @@ class AppShell extends ConsumerWidget {
 
     return Scaffold(
       extendBody: true,
-      backgroundColor: AppColors.background,
+      backgroundColor: context.colors.background,
       body: IndexedStack(
         index: tabIndex,
         children: const [HomePageScreen(), ProfileScreen(), CarsListScreen()],
@@ -46,7 +46,7 @@ class AppShell extends ConsumerWidget {
             label: 'Home',
           ),
           LiquidGlassTabItem(
-            icon: CupertinoIcons.person,
+            icon: CupertinoIcons.person ,
             selectedIcon: CupertinoIcons.person_fill,
             label: 'Profile',
           ),

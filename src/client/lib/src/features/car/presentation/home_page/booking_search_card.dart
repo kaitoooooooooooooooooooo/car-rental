@@ -36,39 +36,40 @@ class _BookingSearchCardState extends ConsumerState<BookingSearchCard> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(16),
       ),
-      child: Column(
-        spacing: 12,
-        children: [
-          TextField(
-            onChanged: (value) => _location = value,
-            decoration: _decoration('Pick-up location', Icons.my_location),
+      child: buildFields(),
+    );
+  }
+
+  Widget buildFields() {
+    return Column(
+      spacing: 12,
+      children: [
+        TextField(
+          onChanged: (value) => _location = value,
+          decoration: _decoration('Pick-up location', Icons.my_location),
+        ),
+        TextField(
+          decoration: _decoration(
+            'Drop-off location',
+            Icons.location_on_outlined,
           ),
-          TextField(
-            decoration: _decoration(
-              'Drop-off location',
-              Icons.location_on_outlined,
-            ),
-          ),
-          Row(
-            spacing: 12,
-            children: [
-              Expanded(child: _dateField('Start date', _dates?.start)),
-              Expanded(child: _dateField('End date', _dates?.end)),
-            ],
-          ),
-          SizedBox(
-            width: double.infinity,
-            height: 50,
-            child: FilledButton(
-              onPressed: _search,
-              child: const Text('Search'),
-            ),
-          ),
-        ],
-      ),
+        ),
+        Row(
+          spacing: 12,
+          children: [
+            Expanded(child: _dateField('Start date', _dates?.start)),
+            Expanded(child: _dateField('End date', _dates?.end)),
+          ],
+        ),
+        SizedBox(
+          width: double.infinity,
+          height: 50,
+          child: FilledButton(onPressed: _search, child: const Text('Search')),
+        ),
+      ],
     );
   }
 
@@ -89,7 +90,7 @@ class _BookingSearchCardState extends ConsumerState<BookingSearchCard> {
     hintText: hint,
     prefixIcon: Icon(icon, size: 20),
     filled: true,
-    fillColor: AppColors.surfaceLow,
+    fillColor: context.colors.surfaceLow,
     border: OutlineInputBorder(
       borderRadius: BorderRadius.circular(12),
       borderSide: BorderSide.none,

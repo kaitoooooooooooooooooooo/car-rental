@@ -23,7 +23,7 @@ class CarTypeToggle extends ConsumerWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.stoke, width: 1),
+        border: Border.all(color: context.colors.stoke, width: 1),
         borderRadius: BorderRadius.circular(50),
       ),
       child: Row(
@@ -49,7 +49,9 @@ class CarTypeToggle extends ConsumerWidget {
                   ),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: isSelected ? AppColors.accent : Colors.transparent,
+                    color: isSelected
+                        ? context.colors.accent
+                        : Colors.transparent,
                     borderRadius: BorderRadius.circular(46),
                   ),
                   child: FittedBox(
@@ -60,8 +62,8 @@ class CarTypeToggle extends ConsumerWidget {
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: isSelected
-                            ? AppColors.onAccent
-                            : AppColors.textPrimary,
+                            ? context.colors.onAccent
+                            : context.colors.textPrimary,
                       ),
                     ),
                   ),
